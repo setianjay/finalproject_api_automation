@@ -1,0 +1,124 @@
+{
+  "authTests": [
+    {
+      "test": {
+        "testId": "TC001",
+        "testCase": "Valid login with right username and password",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "username": "admin",
+        "password": "password123"
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": ""
+      }
+    },
+    {
+      "test": {
+        "testId": "TC002",
+        "testCase": "Valid login to check valid token",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "username": "admin",
+        "password": "password123"
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": ""
+      }
+    },
+    {
+      "test": {
+        "testId": "TC003",
+        "testCase": "Invalid login with empty username",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "username": "",
+        "password": "password123"
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": "Bad credentials"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC004",
+        "testCase": "Invalid login with empty password",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "username": "admin",
+        "password": ""
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": "Bad credentials"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC005",
+        "testCase": "Invalid login with empty username and password",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "username": "",
+        "password": ""
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": "Bad credentials"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC006",
+        "testCase": "Invalid login with null username",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "username": null,
+        "password": "password123"
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": "Bad credentials"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC007",
+        "testCase": "Invalid login with null password",
+        "testType": "NEGATIVE"
+      },
+      "request": {
+        "username": "admin",
+        "password": null
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": "Bad credentials"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC008",
+        "testCase": "Invalid login with null username and password",
+        "testType": "NEGATIVE"
+      },
+      "request": {
+        "username": null,
+        "password": null
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": "Bad credentials"
+      }
+    }
+  ]
+}
