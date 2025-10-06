@@ -2,7 +2,6 @@ package com.setianjay.model.response.booking;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.setianjay.model.request.booking.DetailBookingDateRequest;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -25,7 +24,7 @@ public class DetailBookingResponse {
     private Boolean depositPaid;
 
     @JsonProperty(value = "bookingdates")
-    private DetailBookingDateRequest bookingDate;
+    private DetailBookingDateResponse bookingDate;
 
     @JsonProperty(value = "additionalneeds")
     private String additionalNeeds;

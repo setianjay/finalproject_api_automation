@@ -4,7 +4,6 @@ import com.setianjay.annotations.RequireToken;
 import com.setianjay.config.AppConfig;
 import com.setianjay.service.AuthService;
 import com.setianjay.util.AnnotationUtil;
-import com.setianjay.util.JsonUtils;
 import com.setianjay.util.LoggerUtils;
 import org.slf4j.Logger;
 import org.testng.ITestResult;
@@ -52,7 +51,7 @@ public abstract class BaseTest {
                     Test.class);
 
             // method name
-            testName = test.testName();
+            testName = test != null ? test.testName() : null;
 
             // custom setup hook
             customSetupBeforeMethod();

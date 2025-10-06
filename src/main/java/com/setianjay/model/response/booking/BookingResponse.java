@@ -16,5 +16,5 @@ public class BookingResponse {
     private Integer bookingId;
 
     @JsonProperty(value = "booking")
-    private DetailBookingRequest booking;
+    private DetailBookingResponse booking;
 }

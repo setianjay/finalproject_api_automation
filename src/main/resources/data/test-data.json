@@ -497,5 +497,79 @@
         "message": "Forbidden"
       }
     }
+  ],
+  "integrationBookingTests": [
+    {
+      "test": {
+        "testId": "TC001",
+        "testCase": "Create and get booking",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": "Warung",
+          "lastname": "Budsman",
+          "totalprice": 100000,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2025-10-25",
+            "checkout": "2025-10-25"
+          },
+          "additionalneeds": "Food and Beverage"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": ""
+      }
+    },
+    {
+      "test": {
+        "testId": "TC002",
+        "testCase": "Create and update partial booking",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": "Warung",
+          "lastname": "Enok",
+          "totalprice": 100000,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2025-10-25",
+            "checkout": "2025-10-26"
+          },
+          "additionalneeds": "Food and Beverage"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": ""
+      }
+    },
+    {
+      "test": {
+        "testId": "TC003",
+        "testCase": "Create and delete booking",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": "Warung",
+          "lastname": "Enok",
+          "totalprice": 100000,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2025-10-25",
+            "checkout": "2025-10-26"
+          },
+          "additionalneeds": "Food and Beverage"
+        }
+      },
+      "expected": {
+        "statusCode": 201,
+        "message": "Created"
+      }
+    }
   ]
 }

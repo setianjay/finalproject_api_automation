@@ -18,6 +18,7 @@ import java.io.InputStream;
 public class AllTestData {
     private AuthTestData[] authTests;
     private BookingTestData[] bookingTests;
+    private BookingTestData[] integrationBookingTests;
 
 
     // Static method untuk load dari JSON

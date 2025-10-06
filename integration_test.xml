@@ -1,0 +1,10 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<!-- <suite name="AllTestsSuite" verbose="1"> -->
+<suite name="Integration Test Suite">
+    <test name="Integration Test">
+        <classes>
+            <class name="com.setianjay.scenario.integration.booking.IntegrationBookingTest"/>
+        </classes>
+    </test>
+</suite>
+        <!-- </suite> -->

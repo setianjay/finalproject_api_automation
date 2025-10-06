@@ -1,6 +1,10 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <!-- <suite name="AllTestsSuite" verbose="1"> -->
-<suite name="Annotation Execution Suite">
+<suite name="Master Suite">
+    <suite-files>
+        <suite-file path="functional_test.xml"></suite-file>
+        <suite-file path="integration_test.xml"></suite-file>
+    </suite-files>
     <test name="Functional Test">
         <classes>
             <class name="com.setianjay.scenario.auth.AuthTest"/>

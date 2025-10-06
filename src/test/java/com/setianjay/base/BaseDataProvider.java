@@ -31,7 +31,7 @@ public abstract class BaseDataProvider {
      * @param testCaseExtractor Function untuk extract testCase dari test data
      * @return Iterator of filtered test data
      */
-    protected static <T> Iterator<T> getTestDataByTestCase(
+    public static <T> Iterator<T> getTestDataByTestCase(
             Method method,
             Function<AllTestData, T[]> dataArrayGetter,
             Function<T, String> testCaseExtractor) {
