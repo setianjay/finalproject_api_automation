@@ -2,8 +2,8 @@
 <!-- <suite name="AllTestsSuite" verbose="1"> -->
 <suite name="Master Suite">
     <suite-files>
-        <suite-file path="functional_test.xml"></suite-file>
-        <suite-file path="integration_test.xml"></suite-file>
+        <suite-file path="functional_test.xml"/>
+        <suite-file path="integration_test.xml"/>
     </suite-files>
     <test name="Functional Test">
         <classes>
