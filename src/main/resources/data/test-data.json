@@ -120,5 +120,382 @@
         "message": "Bad credentials"
       }
     }
+  ],
+  "bookingTests": [
+    {
+      "test": {
+        "testId": "TC001",
+        "testCase": "Create booking",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": "Bakso",
+          "lastname": "Munjul",
+          "totalprice": 60000,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2025-10-12",
+            "checkout": "2025-10-12"
+          },
+          "additionalneeds": "Food"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": ""
+      }
+    },
+    {
+      "test": {
+        "testId": "TC002",
+        "testCase": "Create booking with zero total price",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": "Bakso",
+          "lastname": "Munjul",
+          "totalprice": 0,
+          "depositpaid": false,
+          "bookingdates": {
+            "checkin": "2025-10-12",
+            "checkout": "2025-10-12"
+          },
+          "additionalneeds": "Food"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": ""
+      }
+    },
+    {
+      "test": {
+        "testId": "TC003",
+        "testCase": "Create booking with booking date greater than one days",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": "Bakso",
+          "lastname": "Munjul",
+          "totalprice": 30000,
+          "depositpaid": false,
+          "bookingdates": {
+            "checkin": "2025-10-12",
+            "checkout": "2025-10-25"
+          },
+          "additionalneeds": "Food"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": ""
+      }
+    },
+    {
+      "test": {
+        "testId": "TC004",
+        "testCase": "Create booking without firstname",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": null,
+          "lastname": "Munjul",
+          "totalprice": 30000,
+          "depositpaid": false,
+          "bookingdates": {
+            "checkin": "2025-10-12",
+            "checkout": "2025-10-25"
+          },
+          "additionalneeds": "Food"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "message": "Internal Server Error"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC005",
+        "testCase": "Create booking without lastname",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": "Bakso",
+          "lastname": null,
+          "totalprice": 30000,
+          "depositpaid": false,
+          "bookingdates": {
+            "checkin": "2025-10-12",
+            "checkout": "2025-10-25"
+          },
+          "additionalneeds": "Food"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "message": "Internal Server Error"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC006",
+        "testCase": "Create booking without booking date",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": "Bakso",
+          "lastname": "Munjul",
+          "totalprice": 30000,
+          "depositpaid": false,
+          "bookingdates": null,
+          "additionalneeds": "Food"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "message": "Internal Server Error"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC007",
+        "testCase": "Update booking",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": "Mie Ayam",
+          "lastname": "Mancung",
+          "totalprice": 15000,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2025-12-12",
+            "checkout": "2025-12-12"
+          },
+          "additionalneeds": "Food & Beverage"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": ""
+      }
+    },
+    {
+      "test": {
+        "testId": "TC008",
+        "testCase": "Update booking with id does not exist",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "bookingid": 123456,
+        "booking": {
+          "firstname": "Mie Ayam",
+          "lastname": "Mancung",
+          "totalprice": 15000,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2025-12-12",
+            "checkout": "2025-12-12"
+          },
+          "additionalneeds": "Food & Beverage"
+        }
+      },
+      "expected": {
+        "statusCode": 405,
+        "message": "Method Not Allowed"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC009",
+        "testCase": "Update booking without token",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": "Mie Yamin",
+          "lastname": "Cak Sodik",
+          "totalprice": 20000,
+          "depositpaid": false,
+          "bookingdates": {
+            "checkin": "2025-11-11",
+            "checkout": "2025-11-11"
+          },
+          "additionalneeds": "Food & Drink"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "message": "Forbidden"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC010",
+        "testCase": "Update booking with null firstname",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": null,
+          "lastname": "Cak Sodik",
+          "totalprice": 20000,
+          "depositpaid": false,
+          "bookingdates": {
+            "checkin": "2025-11-11",
+            "checkout": "2025-11-11"
+          },
+          "additionalneeds": "Food & Drink"
+        }
+      },
+      "expected": {
+        "statusCode": 400,
+        "message": "Bad Request"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC011",
+        "testCase": "Update partial booking with firstname",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": "Mat Tanjar"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": ""
+      }
+    },
+    {
+      "test": {
+        "testId": "TC012",
+        "testCase": "Update partial booking with lastname",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "lastname": "Mat Tanjar"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": ""
+      }
+    },
+    {
+      "test": {
+        "testId": "TC013",
+        "testCase": "Update partial booking with booking date",
+        "testType": "POSITIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "bookingdates": {
+            "checkin": "2026-01-01",
+            "checkout": "2026-01-01"
+          }
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "message": ""
+      }
+    },
+    {
+      "test": {
+        "testId": "TC014",
+        "testCase": "Update partial booking with id does not exist",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "bookingid": 123456,
+        "booking": {
+          "additionalneeds": "Food & Beverage"
+        }
+      },
+      "expected": {
+        "statusCode": 400,
+        "message": "Bad Request"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC015",
+        "testCase": "Update partial booking without token",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "bookingid": 123456,
+        "booking": {
+          "additionalneeds": "Food & Beverage"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "message": "Forbidden"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC016",
+        "testCase": "Update partial booking without null firstname",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "booking": {
+          "firstname": null
+        }
+      },
+      "expected": {
+        "statusCode": 400,
+        "message": "Bad Request"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC017",
+        "testCase": "Delete booking",
+        "testType": "POSITIVE CASE"
+      },
+      "expected": {
+        "statusCode": 201,
+        "message": "Created"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC018",
+        "testCase": "Delete booking with id does not exist",
+        "testType": "NEGATIVE CASE"
+      },
+      "request": {
+        "bookingid": 123456
+      },
+      "expected": {
+        "statusCode": 405,
+        "message": "Method Not Allowed"
+      }
+    },
+    {
+      "test": {
+        "testId": "TC019",
+        "testCase": "Delete booking without token",
+        "testType": "NEGATIVE CASE"
+      },
+      "expected": {
+        "statusCode": 403,
+        "message": "Forbidden"
+      }
+    }
   ]
 }

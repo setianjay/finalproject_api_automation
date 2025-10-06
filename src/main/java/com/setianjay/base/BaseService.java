@@ -33,7 +33,7 @@ public abstract class BaseService {
      */
     protected RequestSpecification getAuthRequest(String token) {
         return getRequest()
-                .header("Authorization", "Bearer " + token);
+                .header("Cookie", "token=" + token);
     }
 
     /**

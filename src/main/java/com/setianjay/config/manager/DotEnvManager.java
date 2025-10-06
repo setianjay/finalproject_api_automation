@@ -12,7 +12,7 @@ public class DotEnvManager {
     public static final String HTTP_MAX_CONNECTIONS = "HTTP_MAX_CONNECTIONS";
     public static final String HTTP_MAX_PER_ROUTE = "HTTP_MAX_PER_ROUTE";
     public static final String DATA_PATH = "DATA_PATH";
-    public static final String USERNAME = "USERNAME";
+    public static final String USER = "USER";
     public static final String PASSWORD = "PASSWORD";
 
     private static final Logger logger = LoggerUtils.getLogger(DotEnvManager.class);

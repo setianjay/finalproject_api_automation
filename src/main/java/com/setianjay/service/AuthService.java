@@ -22,7 +22,7 @@ public class AuthService extends BaseService {
      */
     public String generateToken() {
         try {
-            String username = DotEnvManager.get(DotEnvManager.USERNAME);
+            String username = DotEnvManager.get(DotEnvManager.USER);
             String password = DotEnvManager.get(DotEnvManager.PASSWORD);
             Response response = loginService(username, password);
             AuthResponse authResponse = JsonUtils.fromJson(response.body().asString(), AuthResponse.class);

@@ -29,11 +29,11 @@ public abstract class BaseTest {
     public void setupClass() {
 
         try {
-            // Custom setup hook
-            customSetupBeforeClass();
-
             // Check whether the test class need token or not
             isTokenRequired();
+
+            // Custom setup hook
+            customSetupBeforeClass();
 
             logger.info("globalSetup completed successfully");
 
@@ -87,7 +87,7 @@ public abstract class BaseTest {
     public void tearDownClass() {
         try {
             // Cleanup JsonUtils
-            JsonUtils.cleanup();
+//            JsonUtils.cleanup();
 
             // Cleanup Logger
             LoggerUtils.clearAllContext();

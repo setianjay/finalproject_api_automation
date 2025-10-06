@@ -2,6 +2,7 @@ package com.setianjay.model.data;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.setianjay.model.data.auth.AuthTestData;
+import com.setianjay.model.data.booking.BookingTestData;
 import com.setianjay.util.JsonUtils;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -16,6 +17,7 @@ import java.io.InputStream;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AllTestData {
     private AuthTestData[] authTests;
+    private BookingTestData[] bookingTests;
 
 
     // Static method untuk load dari JSON

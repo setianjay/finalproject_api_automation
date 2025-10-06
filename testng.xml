@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<!-- <suite name="AllTestsSuite" verbose="1"> -->
+<suite name="Annotation Execution Suite">
+    <test name="Functional Test">
+        <classes>
+            <class name="com.setianjay.scenario.auth.AuthTest"/>
+            <class name="com.setianjay.scenario.booking.CreateBookingTest"/>
+            <class name="com.setianjay.scenario.booking.UpdateBookingTest"/>
+            <class name="com.setianjay.scenario.booking.UpdatePartialBookingTest"/>
+            <class name="com.setianjay.scenario.booking.DeleteBookingTest"/>
+            <class name="com.setianjay.scenario.booking.GetBookingTest"/>
+        </classes>
+    </test>
+</suite>
+ <!-- </suite> -->
